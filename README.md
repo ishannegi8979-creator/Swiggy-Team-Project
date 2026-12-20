@@ -2,7 +2,6 @@
 
 A polished, responsive, **frontend-only Swiggy-inspired super-app** combining **Food Delivery**, **Instamart (Quick Grocery Commerce)**, and **Dineout (In-Place Table Booking)** with a **Personalized Taste Bar**, **multiple member profiles**, an interactive **10-question taste onboarding quiz**, and a live **Allergy & Dietary Guard**.
 
-> **Disclaimer:** This is an independent educational/concept project inspired by Swiggy and is **not** officially affiliated with Swiggy. All data (profiles, carts, orders, bookings, reviews, and allergies) is stored locally in the browser using `localStorage`. No backend server or payment gateway is required.
 
 ---
 
