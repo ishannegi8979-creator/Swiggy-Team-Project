@@ -2,7 +2,10 @@
 
 A Swiggy-inspired food ordering platform featuring an intelligent **Personalized Taste Bar**, designed to make food discovery more personal through individual taste profiles, flavour preferences, and personalized food recommendations.
 
+<<<<<<< HEAD
 The project combines Food Delivery, Instamart, and Dineout into one interactive frontend experience, with a special focus on understanding what each user likes to eat.
+=======
+>>>>>>> e106d304d0d8cc556186096fb47145eb813a102d
 
 ---
 
@@ -399,6 +402,7 @@ The modular structure above is a suggested future organization, not the current 
 
 ---
 
+<<<<<<< HEAD
 ## ⚙️ Installation and Setup
 
 ### Requirements
@@ -559,3 +563,9 @@ Swiggy and its associated trademarks belong to their respective owners.
 **Built with ❤️ and a passion for technology, food, and personalization.**
 
 *Making food discovery personal – One Taste Bar at a time.*
+=======
+## 📝 Future Enhancements (Optional)
+- Connect a Node.js/Express + PostgreSQL backend for multi-device sync and authentication.
+- Integrate authorized restaurant, grocery, and reservation APIs (e.g., official Swiggy MCP endpoints: `https://mcp.swiggy.com/food`, `/im`, `/dineout`).
+- Add live GPS maps for real-time delivery tracking.
+>>>>>>> e106d304d0d8cc556186096fb47145eb813a102d
