@@ -1,93 +1,561 @@
-# Swiggy — AI Taste Bar Super-App (Frontend Concept)
+# 🍊 Swiggy – Personalized Taste Bar Experience
 
-A polished, responsive, **frontend-only Swiggy-inspired super-app** combining **Food Delivery**, **Instamart (Quick Grocery Commerce)**, and **Dineout (In-Place Table Booking)** with a **Personalized Taste Bar**, **multiple member profiles**, an interactive **10-question taste onboarding quiz**, and a live **Allergy & Dietary Guard**.
+A Swiggy-inspired food ordering platform featuring an intelligent **Personalized Taste Bar**, designed to make food discovery more personal through individual taste profiles, flavour preferences, and personalized food recommendations.
 
-> **Disclaimer:** This is an independent educational/concept project inspired by Swiggy and is **not** officially affiliated with Swiggy. All data (profiles, carts, orders, bookings, reviews, and allergies) is stored locally in the browser using `localStorage`. No backend server or payment gateway is required.
-
----
-
-## ✨ Key Features
-
-### 1. Opening Splash Screen & Dynamic Section Themes
-- **Swiggy Splash Screen:** Animated Swiggy Orange opening screen with pin logo, smooth auto-transition, and tap-to-skip.
-- **Swiggy Home & Food:** Classic Swiggy Orange (`#FC8019`) with crisp white and charcoal (`#282C3F`) surfaces.
-- **Instamart:** Automatically shifts to a vibrant **electric royal blue (`#0052FF`)** theme matching Instamart's mobile visual identity.
-- **Dineout:** Automatically switches to a sleek **luxury dark theme (`#0B0814` / `#9D7CFF`)**.
-- **3-Way Theme Switcher:** Toggle between **Light**, **Dark**, and **System Default** (syncs live with your device's OS theme).
-
-### 2. Signature Taste Bar & AI Recommendation Engine
-- Live multi-segment **Taste Archetype Bar** featured on the Home screen and in the **Taste Bar** tab (*Spice Chaser, Comfort Carb Lover, Sweet Tooth, Healthy Explorer, Street Food Soul*).
-- Calculates personalized compatibility scores (**Taste %**, **Spice %**, **Cuisine %**, and **Overall Match**), clearly separated from crowd star ratings.
-- Preserves the **5-level verdict system**:
-  1. `Not worth it`
-  2. `Meh`
-  3. `Can try`
-  4. `Definitely taste once`
-  5. `Loved it`
-- Rating past food orders with **1–5 stars** and **verdicts** dynamically recalibrates the Taste Bar.
-
-### 3. Multiple Members & 10-Question Taste Onboarding
-- Dedicated **`+ Add Member`** section in both desktop and mobile navigation bars.
-- Create unlimited profiles with custom **Name, Relationship, Avatar Emoji,** and **Profile Color**.
-- Launching a new member automatically opens the interactive **10-question Taste Quiz** covering cuisines, spice level, flavour profile, texture, diet type, favourite dishes, food style, adventurousness, budget per meal, dislikes, and **separate allergies**.
-- Every member has **100% isolated** taste scores, carts, order history, table bookings, reviews, and allergies.
-
-### 4. Working Allergy & Dietary Guard
-- Smart keyword/alias matching across item names, descriptions, tags, and badges (`dairy`/`milk`/`paneer`/`cheese`, `gluten`/`wheat`/`naan`/`bread`, `peanuts`/`nuts`/`almond`/`cashew`, `egg`, `soy`, `seafood`, `sugar`, `garlic`, `onion`, or custom ingredients).
-- Displays red **`⚠️ Allergy Alert`** warnings and lowers compatibility scores automatically.
-- Includes an **Allergy Safe** filter chip in **Food** and **Instamart**, plus a quick Allergy manager in the **Taste Bar** tab.
-
-### 5. Three Dedicated Services
-- **Food Delivery:** Search, cuisine tiles, Pure Veg / Allergy Safe / Rating 4.5+ / Fast / Taste Match filters, detailed restaurant menus, and a dish customization modal (portion, spice, add-ons, cooking instructions, quantity).
-- **Instamart (True Grocery-Only Catalog):** **41 packaged groceries & fresh farm picks** (zero cooked restaurant food!) with clickable category grids:
-  - *Grocery & Kitchen:* Fruits & Veggies, Atta/Rice & Dal, Oil/Ghee & Masala, Dairy/Bread & Eggs
-  - *Snacks & Drinks:* Cold Drinks & Juices, Ice Creams & Kulfi, Chips & Namkeens, Chocolates & Cakes, Tea/Coffee & Milk, Sauces & Spreads, Noodles & Pasta (dry packaged), Dry Fruits & Seeds
-  - *Beauty, Wellness & Household:* Bath/Skin & Care, Cleaners & Home, Pet Supplies
-  - Includes a **Price Drop Alert** carousel, MRP savings, health badges (`No Added Sugar`, `No Maida`, `No Palm Oil`, `No Trans Fat`), and honest `14–22 min` ETA estimates.
-- **Dineout (In-Place Dine-In):** Vibe filters (*Rooftop, Date Night, Family, Live Music, Cafe, Fine Dining*), seating options, valet/live ambience amenities, local demo Lunch/Dinner table booking, booking history, cancellation, and a **Dineout Bill Calculator**.
-
-### 6. Service-Specific Live Order Tracking
-- **Food Delivery:** `Order placed` → **`Restaurant accepted`** → `Food preparation` → `Pickup` → `Delivery partner on the way` → `Delivered`.
-- **Instamart:** `Order placed` → **`Dark store accepted`** → **`Packing your groceries`** → **`Ready for pickup`** → `Delivery partner on the way` → `Delivered`.
-- Animated SVG delivery route map and printable invoice summary.
-
-### 7. Cart, Coupons & Demo Checkout (No Payment Gateway)
-- Automatic bill breakdown: item total, MRP savings, delivery fee, platform fee, packaging charge, GST (5% food + 18% fees), and coupon savings (`PALETTE50`, `TASTE20`, `INSTA30`, `FRESH15`).
-- Instant demo order confirmation with **zero payment gateway integration**.
+The project combines Food Delivery, Instamart, and Dineout into one interactive frontend experience, with a special focus on understanding what each user likes to eat.
 
 ---
 
-## 🚀 How to Run
+## 🚀 Project Overview
 
-No installation, build step, database, or server is required:
+This project is a frontend demonstration of an enhanced Swiggy experience. Its main innovation is the **Taste Bar**, a personalized food preference system that creates an individual taste profile for every user.
 
-1. Download or clone the repository.
-2. Open **`index.html`** in any modern browser (Chrome, Edge, Safari, Firefox).
-3. Switch profiles, add members, take the 10-question Taste Quiz, test Allergy Guard, and explore Food, Instamart, and Dineout!
+Instead of showing the same food recommendations to everyone, the platform uses individual preferences such as:
+
+- Preferred cuisines
+- Spice tolerance
+- Flavour preferences
+- Food textures
+- Dietary preferences
+- Favourite dishes
+- Food budget
+- Food dislikes
+- Allergies and ingredients to avoid
+
+Based on these preferences, the application calculates food compatibility scores and displays personalized recommendations.
+
+The goal is to demonstrate how personalization can improve food discovery and the overall ordering experience.
 
 ---
 
-## 🛠 Tech Stack
+## ✨ Core Innovation – Personalized Taste Bar
 
-- **Frontend:** HTML5, CSS3 (Custom Properties + GPU-accelerated animations), Vanilla JavaScript (ES6+)
-- **Typography:** Plus Jakarta Sans & Fraunces (Google Fonts)
-- **Persistence:** Browser `localStorage` (per-profile isolated state)
-- **Themes:** Swiggy Orange (`#FC8019`), Instamart Blue (`#0052FF`), Dineout Dark (`#0B0814` / `#9D7CFF`), Light / Dark / System Default
+The Taste Bar is the central feature of this project.
+
+It represents a user's food personality through a visual flavour profile consisting of different taste dimensions.
+
+### 1. Ten Taste Dimensions
+
+The Taste Bar evaluates the following dimensions:
+
+| Taste Dimension | Description |
+|---|---|
+| 🌶️ Spicy | Preference for spicy food |
+| 🍋 Tangy | Preference for tangy and sour flavours |
+| 🧀 Cheesy | Preference for cheesy food |
+| 🥛 Creamy | Preference for creamy dishes |
+| 🍟 Fried | Preference for fried food |
+| 🍰 Sweet | Preference for sweet dishes |
+| 🥗 Healthy | Preference for healthy food |
+| 🌮 Street | Preference for street food |
+| 🍛 Heavy | Preference for heavy meals |
+| 🥑 Light | Preference for light meals |
+
+Each dimension receives a calculated preference value.
+
+The values are converted into a visual Taste Bar that represents the user's flavour preferences.
+
+### 2. Five Food Personality Categories
+
+The application uses five food personality archetypes:
+
+- **Spice Chaser:** Enjoys spicy and tangy food.
+- **Comfort Carb Lover:** Prefers cheesy, creamy, and heavy meals.
+- **Sweet Tooth:** Enjoys sweet and creamy dishes.
+- **Healthy Explorer:** Prefers healthy and light food.
+- **Street Food Soul:** Loves street food, fried snacks, and tangy flavours.
+
+The application calculates similarity between the user's taste vector and these predefined food personalities to generate the Taste Bar breakdown.
+
+### 3. Ten-Question Taste Quiz
+
+Every user can complete a 10-question quiz to create their individual food profile.
+
+The quiz covers:
+
+1. Favourite cuisines.
+2. Spice preferences.
+3. Flavour preferences.
+4. Texture preferences.
+5. Dietary preferences.
+6. Favourite dishes.
+7. Preferred food styles.
+8. Food experimentation habits.
+9. Food budget.
+10. Food dislikes and restrictions.
+
+Users can also add allergies separately.
+
+### 4. Personalized Food Recommendations
+
+Every food item receives a compatibility score based on:
+
+- Taste compatibility.
+- Spice compatibility.
+- Cuisine preferences.
+- Allergy and dietary warnings.
+
+The application generates a match score and a recommendation verdict.
+
+**Five recommendation verdicts:**
+
+| Verdict | Meaning |
+|---|---|
+| Not Worth It | Very low compatibility |
+| Meh | Limited compatibility |
+| Can Try | Moderate compatibility |
+| Definitely Taste Once | Strong recommendation |
+| Loved It | Excellent recommendation |
+
+These verdicts are generated by the frontend's rule-based compatibility engine, not an external AI service.
+
+### 5. Allergy Guard
+
+The platform includes an allergy-awareness feature.
+
+Users can add ingredients they want to avoid, such as:
+
+- Peanuts
+- Dairy
+- Gluten
+- Sugar
+- Eggs
+
+The application checks available food descriptions, tags, and ingredient-related keywords to identify possible conflicts.
+
+It displays warnings when a potential match is detected.
+
+*Note: This is a demonstration-level ingredient matching system, not a medically verified allergy detection system.*
 
 ---
 
-## 📁 Project Structure
+## 👥 Multi-User Profile System
+
+One of the major features is the ability to create multiple individual profiles.
+
+For example:
+
+- Ishan
+- Friends
+- Family Members
+- Partner
+- Roommates
+- Guests
+
+Every profile maintains its own:
+
+- Taste Bar
+- Food preferences
+- 10-question quiz
+- Food allergies
+- Food cart
+- Instamart cart
+- Order history
+- Restaurant reviews
+- Dineout bookings
+- Favourite items
+
+Users can switch between profiles without mixing their individual carts and preferences.
+
+New users can be added through the Add Member section.
+
+---
+
+## 🍽️ Main Application Modules
+
+### 1. Food Delivery
+
+The Food Delivery section includes:
+
+- Restaurant listings.
+- Restaurant ratings.
+- Food categories and cuisines.
+- Individual dish menus.
+- Food images and descriptions.
+- Vegetarian and non-vegetarian indicators.
+- Spice-level indicators.
+- Personalized taste compatibility scores.
+- Food search and filters.
+- Add-to-cart functionality.
+- Quantity management.
+- Coupon application.
+- Bill calculation.
+
+The restaurant recommendations are ranked using the active user's Taste Bar preferences.
+
+### 2. Instamart
+
+The Instamart module provides a grocery-shopping experience.
+
+Features include:
+
+- Grocery and kitchen products.
+- Fruits and vegetables.
+- Atta, rice and dal.
+- Oil, ghee and masala.
+- Dairy, bread and eggs.
+- Cold drinks and juices.
+- Snacks and namkeens.
+- Ice creams and chocolates.
+- Beauty and wellness.
+- Household products.
+- Pet supplies.
+
+Additional functionality:
+
+- Product search.
+- Category filters.
+- Vegetarian filters.
+- Taste-based product matching.
+- Product quantity management.
+- Separate Instamart cart.
+- Grocery bill calculation.
+- Discount coupons.
+
+The Instamart interface uses a dedicated blue theme.
+
+### 3. Dineout
+
+The Dineout section provides a restaurant discovery and table-booking demonstration.
+
+Features include:
+
+- Restaurant discovery.
+- Restaurant ratings.
+- Restaurant categories.
+- Dining experiences.
+- Rooftop and outdoor seating.
+- Date Night and Family dining options.
+- Table booking.
+- Guest selection.
+- Dining date and time selection.
+- Booking management.
+- Restaurant discounts.
+- Demo bill calculator.
+
+Users can manage and cancel their existing bookings.
+
+### 4. Shopping Cart and Orders
+
+The application includes separate food and grocery carts.
+
+Features include:
+
+- Add items.
+- Remove items.
+- Increase or decrease quantities.
+- Calculate item totals.
+- Apply coupon codes.
+- Calculate delivery charges.
+- Calculate platform fees.
+- Calculate applicable taxes.
+- Display discounts.
+- Generate demo order records.
+- Maintain order history.
+
+The project does not currently integrate a real payment gateway.
+
+### 5. Food Reviews and Feedback
+
+Users can review previously ordered food items.
+
+They can provide:
+
+- Star ratings.
+- Taste verdicts.
+- Food experience feedback.
+
+The submitted feedback is stored with the order record.
+
+---
+
+## 🎨 UI/UX Features
+
+The application focuses on a modern, responsive interface.
+
+- Swiggy-inspired orange branding.
+- Animated opening splash screen.
+- Responsive desktop navigation.
+- Mobile bottom navigation.
+- Modern food cards.
+- Smooth transitions and animations.
+- Interactive modals.
+- Floating shopping cart.
+- Toast notifications.
+- Light mode.
+- Dark mode.
+- System theme detection.
+- Dedicated Instamart blue theme.
+- Dedicated Dineout luxury dark theme.
+
+The interface uses responsive CSS layouts to support different screen sizes.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Application logic and interactions |
+| LocalStorage | Browser-side data persistence |
+| Google Fonts | Typography |
+| Unsplash | Food and product photography |
+
+### Architecture
+
+The current project is built as a single-file frontend application.
+
+The HTML file contains:
+
+- HTML structure.
+- CSS styling.
+- JavaScript application logic.
+- Sample restaurant data.
+- Sample grocery data.
+- Taste compatibility engine.
+- User profile management.
+- UI rendering and event handling.
+
+No external backend server is required to run the current demonstration.
+
+---
+
+## 🧠 Taste Recommendation Logic
+
+The Taste Bar uses a client-side rule-based recommendation engine.
+
+The basic workflow is:
+
+1. User completes the 10-question taste quiz.
+2. Answers are converted into preference values.
+3. A taste vector is generated.
+4. Food items are evaluated against the user's preferences.
+5. Spice compatibility is calculated.
+6. Cuisine compatibility is evaluated.
+7. Potential allergy conflicts are checked.
+8. A final compatibility score and verdict are generated.
+9. Food recommendations are ranked accordingly.
+
+The current compatibility calculation uses the following weighted formula:
+
+**Compatibility Score =**
+
+- 46% Taste Compatibility
+- 24% Spice Compatibility
+- 30% Cuisine Compatibility
+
+A potential allergy or dietary warning applies an additional penalty to the score.
+
+The Taste Bar also calculates similarity against five predefined food personalities using cosine similarity.
+
+This is a locally implemented recommendation algorithm and does not currently require an external AI API.
+
+---
+
+## 📂 Project Structure
 
 ```text
-├── index.html                  # Complete standalone frontend application
-├── README.md                   # Project documentation
-└── legacy/
-    └── swiggy-original.html    # Original starting prototype
+Swiggy-Taste-Bar/
+│
+├── swiggy (2).html
+│
+└── README.md
 ```
+
+The current implementation is contained in a single HTML file.
+
+As the project grows, it can be reorganized into a modular structure:
+
+```text
+Swiggy-Taste-Bar/
+│
+├── index.html
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+│
+├── css/
+│   ├── style.css
+│   ├── themes.css
+│   └── responsive.css
+│
+├── js/
+│   ├── app.js
+│   ├── taste-engine.js
+│   ├── profiles.js
+│   ├── food.js
+│   ├── instamart.js
+│   ├── dineout.js
+│   └── cart.js
+│
+└── README.md
+```
+
+The modular structure above is a suggested future organization, not the current file structure.
 
 ---
 
-## 📝 Future Enhancements (Optional)
-- Connect a Node.js/Express + PostgreSQL backend for multi-device sync and authentication.
-- Integrate authorized restaurant, grocery, and reservation APIs (e.g., official Swiggy MCP endpoints: `https://mcp.swiggy.com/food`, `/im`, `/dineout`).
-- Add live GPS maps for real-time delivery tracking.
+## ⚙️ Installation and Setup
+
+### Requirements
+
+- A computer.
+- Visual Studio Code (recommended).
+- Google Chrome, Microsoft Edge, or another modern browser.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### Step 2: Open the Project
+
+```bash
+cd Swiggy-Taste-Bar
+```
+
+### Step 3: Open in VS Code
+
+```bash
+code .
+```
+
+### Step 4: Run the Application
+
+Open the HTML file in your browser.
+
+Alternatively, install the Live Server extension in VS Code:
+
+1. Open the HTML file.
+2. Right-click inside the editor.
+3. Select **Open with Live Server**.
+
+The application should now open in your browser.
+
+---
+
+## 💾 Data Storage
+
+The current project uses browser LocalStorage.
+
+The following information is saved locally:
+
+- User profiles.
+- Taste preferences.
+- Active profile.
+- Shopping carts.
+- Instamart carts.
+- Order history.
+- Restaurant reviews.
+- Dineout bookings.
+- Theme preference.
+- Saved delivery address.
+
+Data is stored in the user's browser and is not synchronized across different devices.
+
+Clearing browser storage may remove saved application data.
+
+---
+
+## 🔐 Current Limitations
+
+This repository currently represents a frontend demonstration.
+
+The following integrations are not implemented:
+
+- Real Swiggy API integration.
+- Real restaurant database.
+- Real-time restaurant availability.
+- Real-time grocery inventory.
+- Backend authentication.
+- Cloud database.
+- Real payment gateway.
+- Live order tracking.
+- Actual delivery partner integration.
+- Real AI or machine-learning API.
+- Verified ingredient and allergy database.
+
+All sample restaurant, grocery, delivery and booking information is demonstration data.
+
+The interface uses externally hosted Google Fonts and Unsplash images, so an internet connection is needed for those external resources.
+
+---
+
+## 🚀 Future Development Roadmap
+
+The project can be extended with the following improvements:
+
+### Phase 1 – Backend Development
+- Node.js and Express.js backend.
+- MongoDB database.
+- User authentication.
+- Secure profile management.
+- Cloud-based Taste Bar storage.
+
+### Phase 2 – Advanced Taste Intelligence
+- Machine-learning-based food recommendations.
+- Recommendation improvement from actual user feedback.
+- Behaviour-based food suggestions.
+- More accurate preference learning.
+- Personalized restaurant ranking.
+
+### Phase 3 – API Integrations
+- Restaurant and menu APIs.
+- Grocery inventory APIs.
+- Maps and location services.
+- Payment gateway.
+- Order management system.
+
+### Phase 4 – Advanced Personalization
+- Group ordering with multiple Taste Bars.
+- Group taste compatibility.
+- Shared food recommendations.
+- Food discovery based on mood.
+- Personalized offers and discounts.
+
+---
+
+## 🎯 Project Objective
+
+The main objective is to explore how personalized food preferences can improve the traditional food ordering experience.
+
+The Taste Bar introduces a different approach to food discovery by focusing on the individual rather than showing identical recommendations to every user.
+
+It aims to make food recommendations more relevant, interactive, and personalized.
+
+---
+
+## 👨‍💻 Project Status
+
+**Current Status:** Frontend Prototype / Demonstration
+
+**Main Innovation:** Personalized Taste Bar
+
+**Application Modules:** Food Delivery, Instamart, Dineout and Multi-User Profiles
+
+**Data Storage:** Browser LocalStorage
+
+**Backend:** Not integrated yet
+
+---
+
+## ⚠️ Disclaimer
+
+This is an independent educational and development project inspired by Swiggy's user experience.
+
+It is not an official Swiggy application and is not affiliated with, endorsed by, or sponsored by Swiggy.
+
+All restaurant names, product listings, prices, discounts, profiles, and transactions are demonstration data.
+
+Swiggy and its associated trademarks belong to their respective owners.
+
+---
+
+**Built with ❤️ and a passion for technology, food, and personalization.**
+
+*Making food discovery personal – One Taste Bar at a time.*
