@@ -71,8 +71,20 @@ header{
 .desk-nav{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px}
 .desk-nav button{padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--mut);white-space:nowrap}
 .desk-nav button:hover{color:var(--ink)}
-.desk-nav button.on{background:var(--card);color:var(--or);box-shadow:var(--sh)}
-@media(max-width:860px){.desk-nav{display:none}}
+.desk-nav button.on{background:var(--card);color:var(--or);box-shadow:var(--sh),inset 0 -2px 0 currentColor}
+@media(max-width:1200px){.hd{gap:8px;padding:10px 12px}.desk-nav button{padding:7px 9px;font-size:12px}.brand-sub{display:none}}
+@media(max-width:1010px){.desk-nav{display:none}}
+@media(max-width:520px){
+  .hd{padding:8px 10px;gap:6px}
+  .brand-title{font-size:17px}
+  .logo-mark{width:32px;height:32px;border-radius:10px}
+  .prof-btn{padding:3px 7px 3px 3px;gap:5px;font-size:12px;max-width:108px}
+  .prof-btn span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .av{width:26px;height:26px;font-size:13px}
+  .theme-pill{padding:5px 7px;font-size:11px}
+  .cart-btn{padding:6px 9px;font-size:12px}
+  #hd-cart-lbl{display:none}
+}
 .prof-btn{
   display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:99px;
   background:var(--soft);font-weight:700;font-size:13px;border:1px solid var(--line);
@@ -98,12 +110,13 @@ header{
   border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
 }
 .mob-nav .grid5{display:grid;grid-template-columns:repeat(5,1fr)}
+.mob-nav .grid6{display:grid;grid-template-columns:repeat(6,1fr)}
 .mob-nav button{
-  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--mut);padding:4px 1px;white-space:nowrap;
 }
 .mob-nav button.on{color:var(--or)}
-.mob-nav .ic{font-size:18px;line-height:1.1}
-@media(max-width:860px){.mob-nav{display:block}}
+.mob-nav .ic{font-size:17px;line-height:1.1}
+@media(max-width:1010px){.mob-nav{display:block}}
 
 /* Cards & Buttons */
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden;transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
@@ -208,7 +221,7 @@ header{
 .float-cb{
   position:fixed;bottom:16px;left:16px;right:16px;z-index:38;display:flex;justify-content:center;pointer-events:none;
 }
-@media(max-width:860px){.float-cb{bottom:78px}}
+@media(max-width:1010px){.float-cb{bottom:78px}}
 .float-cb button{
   pointer-events:auto;width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;
   padding:14px 20px;border-radius:16px;background:var(--g);color:#fff;font-weight:800;font-size:14px;
@@ -356,6 +369,242 @@ body[data-section="dineout"] .mob-nav button.on{color:#B79CFF}
 }
 .tb-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;font-weight:700}
 .tb-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+
+/* Top 10 Taste Twin Ranking Page */
+.t10-hero{
+  border-radius:26px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#18151B 0%,#351B10 56%,#C2410C 100%);
+  box-shadow:var(--sh-lg);margin-bottom:18px;border:1px solid rgba(255,255,255,.08);
+}
+.t10-hero::after{
+  content:"";position:absolute;right:-50px;top:-65px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(252,128,25,.32),transparent 70%);pointer-events:none;
+}
+.t10-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.t10-hero h1{font-size:clamp(25px,4.2vw,38px);line-height:1.08;margin:10px 0 6px}
+.t10-hero p{margin:0;color:rgba(255,255,255,.86);max-width:58ch;font-size:14px}
+.t10-hide-toggle{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:12px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;
+  font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);user-select:none;
+  transition:background .2s,border-color .2s;
+}
+.t10-hide-toggle:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+.t10-hide-toggle input{width:16px;height:16px;accent-color:var(--or);margin:0;cursor:pointer}
+.t10-demo-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  background:rgba(251,191,36,.2);color:#FDE68A;border:1px solid rgba(251,191,36,.35);
+}
+.t10-hero-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t10-taste-panel{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:15px 18px;
+  box-shadow:var(--sh);margin-bottom:16px;position:relative;overflow:hidden;
+}
+.t10-taste-panel::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,#FC8019,#E0A100,#D6479B,#60B246,#7A5AF8);
+}
+.t10-kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.t10-kpi{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:9px;
+  background:var(--soft);font-size:11.5px;font-weight:700;color:var(--ink);
+}
+.t10-controls{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  margin-bottom:14px;
+}
+.t10-filter-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.t10-group-lbl{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.chip.nv-on{background:#D93025;border-color:#D93025;color:#fff}
+.chip.r-on{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.chip.g-on .vm,.chip.nv-on .vm{background:#fff;border-color:#fff}
+.t10-list{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden;
+}
+.t10-row{
+  display:flex;align-items:center;gap:16px;padding:17px 20px;border-bottom:1px solid var(--line);
+  position:relative;transition:background .22s var(--ease),box-shadow .22s var(--ease);
+  animation:t10In .32s var(--ease) backwards;animation-delay:calc(var(--i,0) * 32ms);
+}
+.t10-row:last-child{border-bottom:0}
+.t10-row:hover{background:color-mix(in srgb,var(--or-lt) 55%,var(--card))}
+:root[data-theme="dark"] .t10-row:hover{background:color-mix(in srgb,var(--soft) 80%,var(--card))}
+.t10-row.rank-1{
+  border-left:4px solid #F59E0B;
+  background:linear-gradient(90deg,rgba(245,158,11,.10) 0%,transparent 52%);
+}
+.t10-row.rank-2{
+  border-left:4px solid #94A3B8;
+  background:linear-gradient(90deg,rgba(148,163,184,.12) 0%,transparent 48%);
+}
+.t10-row.rank-3{
+  border-left:4px solid #C2410C;
+  background:linear-gradient(90deg,rgba(217,119,6,.10) 0%,transparent 48%);
+}
+.t10-row.rank-1:hover{background:linear-gradient(90deg,rgba(245,158,11,.17) 0%,var(--card) 68%)}
+.t10-row.rank-2:hover{background:linear-gradient(90deg,rgba(148,163,184,.18) 0%,var(--card) 68%)}
+.t10-row.rank-3:hover{background:linear-gradient(90deg,rgba(217,119,6,.16) 0%,var(--card) 68%)}
+.t10-rank{
+  flex:0 0 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+}
+.t10-num{
+  font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:23px;line-height:1;color:var(--or);
+}
+.t10-medal{
+  width:42px;height:42px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:19px;line-height:1;
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.35);
+}
+.t10-medal.m1{background:linear-gradient(135deg,#FBBF24 0%,#D97706 100%);box-shadow:0 10px 22px -8px rgba(245,158,11,.65)}
+.t10-medal.m2{background:linear-gradient(135deg,#CBD5E1 0%,#475569 100%);box-shadow:0 10px 20px -8px rgba(100,116,139,.55)}
+.t10-medal.m3{background:linear-gradient(135deg,#EA580C 0%,#9A3412 100%);box-shadow:0 10px 20px -8px rgba(194,65,12,.55)}
+.t10-crown{font-size:13px;line-height:1;margin-bottom:2px}
+.t10-rank-lbl{font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.t10-row.rank-1 .t10-rank-lbl{color:#D97706}
+.t10-row.rank-2 .t10-rank-lbl{color:var(--mut)}
+.t10-row.rank-3 .t10-rank-lbl{color:#C2410C}
+.t10-trigger{
+  flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:2px 0;
+}
+.t10-trigger:active{transform:scale(.99)}
+.t10-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;width:100%}
+.t10-name{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.25}
+.t10-trigger:hover .t10-name{color:var(--or)}
+.t10-meta{font-size:13px;color:var(--mut);line-height:1.35}
+.t10-meta b{color:var(--ink)}
+.t10-pop{font-size:12.5px;color:var(--mut);line-height:1.35;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.t10-pop b{color:var(--ink)}
+.t10-compat-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
+.t10-sub-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:7px;
+  font-size:10.5px;font-weight:700;background:var(--soft);color:var(--mut);
+}
+.t10-sub-badge.taste{background:var(--or-lt);color:var(--or-dk)}
+:root[data-theme="dark"] .t10-sub-badge.taste{color:#FFB374}
+.t10-sub-badge.spice{background:var(--g-lt);color:var(--g)}
+.t10-sub-badge.pref{background:var(--p-lt);color:var(--purp)}
+.t10-sub-badge.warn{background:#FFF1F2;color:#BE123C;border:1px solid #FDA4AF}
+:root[data-theme="dark"] .t10-sub-badge.warn{background:rgba(225,29,72,.16);color:#FDA4AF;border-color:rgba(253,164,175,.35)}
+.t10-tried-pill{
+  font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;
+  background:var(--soft);color:var(--mut);border:1px solid var(--line);
+}
+.t10-side{flex:0 0 98px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.t10-thumb-btn{width:92px;height:86px;border-radius:16px;overflow:hidden;padding:0;display:block;flex-shrink:0}
+.t10-thumb{width:92px;height:86px;border-radius:16px;border:1px solid var(--line)}
+.t10-row:hover .t10-thumb img{transform:scale(1.08)}
+.t10-add{width:92px;padding:6px 10px!important;font-size:11.5px!important;border-radius:10px!important}
+.t10-side .stepper{width:92px;justify-content:space-between}
+.t10-side .stepper button{padding:5px 9px}
+.t10-warn-txt{font-size:11px;font-weight:800;color:#E11D48;margin-top:2px}
+:root[data-theme="dark"] .t10-warn-txt{color:#FDA4AF}
+.t10-note{
+  margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px dashed var(--line);
+  font-size:12px;color:var(--mut);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.t10-empty{padding:42px 22px;text-align:center}
+.t10-skel-row{display:flex;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.t10-skel-row:last-child{border-bottom:0}
+.t10-shimmer{
+  border-radius:10px;
+  background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--line) 70%,var(--soft)) 50%,var(--soft) 75%);
+  background-size:200% 100%;animation:t10Shm 1.1s infinite linear;
+}
+@keyframes t10In{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes t10Shm{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(max-width:680px){
+  .t10-hero{padding:20px 18px}
+  .t10-row{padding:14px 12px;gap:11px;align-items:flex-start}
+  .t10-rank{flex:0 0 36px;padding-top:2px}
+  .t10-medal{width:34px;height:34px;border-radius:11px;font-size:15px}
+  .t10-num{font-size:20px}
+  .t10-crown{font-size:11px}
+  .t10-name{font-size:15px}
+  .t10-side{flex:0 0 78px}
+  .t10-thumb-btn,.t10-thumb,.t10-add,.t10-side .stepper{width:76px}
+  .t10-thumb-btn,.t10-thumb{height:72px;border-radius:13px}
+  .t10-add{font-size:11px!important;padding:5px 6px!important}
+}
+
+/* Taste Twins Sub-Nav, Top 10 Preview Strip & Dedicated Page */
+.t10-subnav{
+  display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:15px;
+  background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);margin-bottom:16px;max-width:100%;overflow-x:auto;
+}
+.t10-subnav button{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;
+  font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap;
+}
+.t10-subnav button:hover{color:var(--ink)}
+.t10-subnav button.on{background:var(--or);color:#fff;box-shadow:0 8px 18px -8px rgba(252,128,25,.6)}
+.t10-subcnt{
+  font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;
+  background:rgba(128,128,128,.16);color:inherit;
+}
+.t10-subnav button.on .t10-subcnt{background:rgba(255,255,255,.24);color:#fff}
+
+.t10-peers-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:15px 18px;
+  box-shadow:var(--sh);margin-bottom:16px;
+}
+.tw-mini-card{
+  flex:0 0 186px;display:flex;flex-direction:column;gap:8px;text-align:left;
+  padding:13px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line);
+  transition:transform .22s var(--ease),border-color .22s,box-shadow .22s;
+}
+.tw-mini-card:hover{transform:translateY(-3px);border-color:var(--or);box-shadow:var(--sh)}
+.tw-mini-card.saved{border-color:color-mix(in srgb,var(--g) 45%,var(--line));background:color-mix(in srgb,var(--g-lt) 55%,var(--card))}
+.tw-mini-match{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;
+  font-size:11px;font-weight:800;background:var(--or-lt);color:var(--or-dk);
+}
+:root[data-theme="dark"] .tw-mini-match{color:#FFB374}
+.tw-kind-pill{
+  font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  padding:2px 7px;border-radius:99px;background:var(--card);color:var(--mut);border:1px solid var(--line);
+}
+.tw-kind-pill.saved{background:var(--g-lt);color:var(--g);border-color:color-mix(in srgb,var(--g) 35%,transparent)}
+.tw-kind-pill.demo{background:var(--p-lt);color:var(--purp);border-color:color-mix(in srgb,var(--purp) 30%,transparent)}
+
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+@media(max-width:460px){.tw-grid{grid-template-columns:1fr}}
+.tw-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;
+  box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+  animation:t10In .3s var(--ease) backwards;animation-delay:calc(var(--i,0) * 28ms);
+}
+.tw-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:color-mix(in srgb,var(--or) 55%,var(--line))}
+.tw-card.saved{border-color:color-mix(in srgb,var(--g) 55%,var(--line))}
+.tw-match-ring{
+  min-width:54px;height:54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--or),#E06900);color:#fff;flex-shrink:0;padding:0 6px;
+  box-shadow:0 8px 18px -6px rgba(252,128,25,.55);
+}
+.tw-match-ring.saved{background:linear-gradient(135deg,#1BA672,#0D7C52);box-shadow:0 8px 18px -6px rgba(27,166,114,.55)}
+.tw-match-ring b{font-size:17px;line-height:1;font-weight:800}
+.tw-match-ring span{font-size:9px;font-weight:700;opacity:.9;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.tw-fav-list{display:flex;flex-wrap:wrap;gap:6px}
+.tw-fav-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;
+  background:var(--soft);font-size:11.5px;font-weight:700;color:var(--ink);
+}
+.tw-cmp-row{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;margin:9px 0}
+.tw-dual-bar{display:flex;flex-direction:column;gap:4px}
+.tw-dual-bar .bar{height:7px}
+.tw-dual-bar .bar.twin i{background:var(--purp)}
+.tw-dish-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+.tw-dish-item:last-child{border-bottom:0}
+.tw-dish-trigger{
+  display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;
+}
+.tw-dish-trigger:hover .tw-dish-nm{color:var(--or)}
+.tw-dish-thumb{width:54px;height:54px;border-radius:12px;flex-shrink:0}
+.tw-dish-nm{font-size:14px;font-weight:800;line-height:1.25;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -716,6 +965,8 @@ let S = {
   fq:'', fc:'All', fveg:false, fsafe:false, fr45:false, ffast:false, fsort:'taste',
   iq:'', ic:'All', iveg:false, isafe:false, i99:false, isort:'taste',
   dq:'', dv:'All', dsort:'taste',
+  t10Sort:'popular', t10Diet:'all', t10HideTried:false, t10Safe:false, t10Loading:false,
+  twFilter:'all', twSort:'match', twId:null,
   cartTab:'FOOD', coupon:'', icoupon:'',
   activeOrder:null,
   // ui
@@ -739,7 +990,7 @@ const P = () => S.profiles.find(p => p.id === S.activeId) || S.profiles[0];
 /* =====================================================================
    AI TASTE ENGINE (PURE CLIENT-SIDE)
 ===================================================================== */
-function vectorFromPrefs(p){
+function vectorFromPrefs(p, ownerProf){
   const v={spicy:0,tangy:0,cheesy:0,creamy:0,fried:0,sweet:0,healthy:0,street:0,heavy:0,light:0};
   const spMap={'No spice':.05,'Mild':.25,'Medium':.55,'Spicy':.88,'Extremely spicy':1};
   v.spicy += spMap[p.spice] ?? .5;
@@ -781,7 +1032,7 @@ function vectorFromPrefs(p){
     if(l.includes('sugar'))v.sweet=Math.min(v.sweet,.14);
   });
   // Fold in past orders & verdicts
-  const prof = P();
+  const prof = ownerProf || P();
   (prof.orders||[]).forEach(o=>(o.items||[]).forEach(it=>{
     const d = ALL_DISHES.find(x=>x.id===it.id);
     if(!d) return;
@@ -1114,6 +1365,645 @@ function vRest(){
       </div>`;
     }).join('')}
   </div>`;
+}
+
+/* =====================================================================
+   TOP 10 TASTE TWIN RANKING ENGINE (DEMO POPULARITY + REAL PROFILE DATA)
+   Clearly identified demo community data combined with live Taste Bar
+   vectors, profile orders, verdicts, ratings, spice & allergy checks.
+===================================================================== */
+const DEMO_POPULARITY = {
+  d1:{orders:1840,lovedBase:74}, d2:{orders:1620,lovedBase:76}, d3:{orders:1190,lovedBase:69}, d4:{orders:980,lovedBase:66},
+  d5:{orders:1490,lovedBase:82}, d6:{orders:1120,lovedBase:75}, d7:{orders:1280,lovedBase:73}, d8:{orders:940,lovedBase:77},
+  d9:{orders:1760,lovedBase:72}, d10:{orders:1380,lovedBase:70}, d11:{orders:1290,lovedBase:78}, d12:{orders:1040,lovedBase:68},
+  d13:{orders:2840,lovedBase:89}, d14:{orders:2210,lovedBase:75}, d15:{orders:2460,lovedBase:81}, d16:{orders:1080,lovedBase:65},
+  d17:{orders:2320,lovedBase:86}, d18:{orders:1260,lovedBase:74}, d19:{orders:1150,lovedBase:79}, d20:{orders:1680,lovedBase:83},
+  d21:{orders:1410,lovedBase:68}, d22:{orders:2090,lovedBase:84}, d23:{orders:1920,lovedBase:77}, d24:{orders:1340,lovedBase:67},
+  d25:{orders:2680,lovedBase:88}, d26:{orders:1540,lovedBase:71}, d27:{orders:1480,lovedBase:75},
+  d28:{orders:1870,lovedBase:81}, d29:{orders:1160,lovedBase:74}, d30:{orders:1520,lovedBase:85},
+  d31:{orders:1090,lovedBase:87}, d32:{orders:860,lovedBase:76},
+};
+
+// Deterministic demo taste-twin cohort profiles built on existing TASTE_DIMS
+const DEMO_TWIN_ARCHETYPES = [
+  {count:14, sp:3, veg:false, bio:'Chaat lover · Late-night spice hunter', v:{spicy:1,tangy:.75,street:.95,fried:.65,heavy:.55,light:.3,creamy:.2,cheesy:.15,sweet:.1,healthy:.15}, favs:['d13','d15','d14','d23','d22','d25','d2','d21','d24','d11','d16','d27']},
+  {count:12, sp:3, veg:true,  bio:'Pure veg street-food & fiery momo fan', v:{spicy:.92,tangy:.85,street:1,fried:.6,heavy:.4,light:.45,creamy:.25,cheesy:.15,sweet:.15,healthy:.25}, favs:['d13','d15','d14','d22','d23','d21','d26','d29','d24','d27','d1','d28']},
+  {count:11, sp:1, veg:true,  bio:'Light bowls, greens & balanced plates', v:{healthy:.98,light:.95,sweet:.55,creamy:.4,tangy:.35,spicy:.15,fried:.15,street:.1,cheesy:.15,heavy:.1}, favs:['d5','d7','d8','d32','d28','d30','d20','d17','d19','d13','d29','d1']},
+  {count:11, sp:2, veg:false, bio:'Comfort pizza, creamy curries & biryani', v:{cheesy:.96,creamy:.9,heavy:.88,fried:.55,spicy:.45,sweet:.25,tangy:.2,street:.3,healthy:.1,light:.15}, favs:['d9','d10','d11','d12','d1','d3','d4','d25','d2','d17','d20','d27']},
+  {count:8,  sp:0, veg:true,  bio:'Dessert explorer & mild comfort fan', v:{sweet:1,creamy:.82,light:.45,cheesy:.25,healthy:.3,spicy:.05,tangy:.2,fried:.15,street:.15,heavy:.25}, favs:['d17','d20','d19','d18','d8','d30','d12','d9','d1','d28','d3','d32']},
+  {count:8,  sp:2, veg:false, bio:'High-protein plates with bold tangy heat', v:{spicy:.75,tangy:.75,healthy:.65,light:.82,fried:.3,creamy:.2,cheesy:.15,street:.35,heavy:.3,sweet:.15}, favs:['d31','d6','d5','d2','d13','d22','d7','d25','d29','d32','d15','d28']},
+];
+const DEMO_TWIN_NAMES = [
+  'Aarav S.','Rohan V.','Dev K.','Vikram B.','Aditya N.','Siddharth R.','Nikhil G.','Karan M.','Arjun D.','Harsh T.','Varun P.','Yash C.','Pranav J.','Aman L.',
+  'Riya M.','Ananya P.','Sneha T.','Diya K.','Pooja S.','Ishita R.','Neha G.','Kavya B.','Shruti V.','Tanvi N.','Aditi D.','Nandini C.',
+  'Priya J.','Simran K.','Megha A.','Aisha S.','Bhavna P.','Ritika M.','Shreya T.','Kriti B.','Sanya G.','Payal R.','Nikita L.',
+  'Kunal S.','Manav D.','Rahul P.','Sameer K.','Tushar M.','Gaurav R.','Akshay N.','Mohit V.','Deepak T.','Saurabh B.','Rajat G.',
+  'Niharika S.','Aakriti M.','Charu P.','Pallavi K.','Sonali R.','Divya T.','Radhika D.','Mansi G.',
+  'Zoya K.','Rehaan S.','Tarun M.','Parth V.','Suhani P.','Abhinav R.','Raghav D.','Vansh T.'
+];
+const DEMO_TWIN_AREAS = ['Rajpur Road','Vasant Vihar','Ballupur','Dalanwala','EC Road','Clock Tower','Jakhan','Race Course','Pacific Hills'];
+const DEMO_TWIN_EMOJIS = ['🔥','🌶️','🥟','🥗','🍕','🍰','🍜','🍛','🍣','🥑','☕','🍔'];
+const DEMO_TWIN_COLORS = ['#FC8019','#E8503A','#1BA672','#7A5AF8','#D6479B','#0EA5E9','#DB7C38','#10B981'];
+
+const DEMO_TWINS = [];
+let twNameIdx = 0;
+DEMO_TWIN_ARCHETYPES.forEach((arch, ai) => {
+  for(let i = 0; i < arch.count; i++){
+    const idx = twNameIdx++;
+    const jitter = ((ai * 7 + i * 3) % 5 - 2) * 0.04;
+    const vec = {};
+    TASTE_DIMS.forEach(k => { vec[k] = Math.max(0.02, Math.min(1, (arch.v[k] || 0.05) + jitter)); });
+    DEMO_TWINS.push({
+      id:`tw-${ai}-${i}`,
+      name: DEMO_TWIN_NAMES[idx % DEMO_TWIN_NAMES.length],
+      area: DEMO_TWIN_AREAS[(ai * 3 + i) % DEMO_TWIN_AREAS.length],
+      emoji: DEMO_TWIN_EMOJIS[(ai * 2 + i) % DEMO_TWIN_EMOJIS.length],
+      color: DEMO_TWIN_COLORS[(ai + i) % DEMO_TWIN_COLORS.length],
+      ordersCount: 14 + ((idx * 11 + ai * 5) % 42),
+      bio: arch.bio,
+      sp: arch.sp, veg: arch.veg, v: vec, favs: arch.favs
+    });
+  }
+});
+
+function t10ArchetypesOfVec(v){
+  const scored = ARCH_DEFS.map(a => {
+    let dot=0, na=0, nb=0;
+    TASTE_DIMS.forEach(d => { const av=v[d]||0, bv=a.v[d]||0; dot+=av*bv; na+=av*av; nb+=bv*bv; });
+    const sim = (na&&nb) ? dot/Math.sqrt(na*nb) : 0;
+    return {k:a.k, c:a.c, raw:Math.pow(sim, 4)};
+  });
+  const tot = scored.reduce((s,x)=>s+x.raw, 0) || 1;
+  return scored.map(x=>({...x, pct:Math.round(x.raw/tot*100)})).filter(x=>x.pct>=4).sort((a,b)=>b.pct-a.pct);
+}
+
+const SP_LABELS = ['No spice','Mild','Medium','Spicy','Extremely spicy'];
+const SP_MAP = {'No spice':0,'Mild':1,'Medium':2,'Spicy':3,'Extremely spicy':4};
+
+function t10BuildPeerRecord(uVec, uSp, uVegOnly, uDiet, raw){
+  let dot=0, na=0, nb=0;
+  TASTE_DIMS.forEach(k => { const a=uVec[k]||0, b=raw.v[k]||0; dot+=a*b; na+=a*a; nb+=b*b; });
+  const cos = (na && nb) ? dot / Math.sqrt(na * nb) : 0.5;
+  const spSim = Math.max(0, 1 - Math.abs(uSp - raw.sp) * 0.16);
+  const dietBonus = (!uVegOnly || raw.veg) ? 0.08 : -0.18;
+  const sim = cos * 0.72 + spSim * 0.28 + dietBonus;
+  const simPct = Math.round(Math.min(99, Math.max(25, sim * 96)));
+  const segs = t10ArchetypesOfVec(raw.v);
+  const sharedDims = TASTE_DIMS
+    .map(k => ({k, u: uVec[k]||0, t: raw.v[k]||0, overlap: Math.min(uVec[k]||0, raw.v[k]||0)}))
+    .sort((a,b) => b.overlap - a.overlap)
+    .slice(0, 3)
+    .map(x => x.k);
+  const sameSpice = Math.abs(uSp - raw.sp) <= 1;
+  const sameDiet = uVegOnly ? raw.veg : (raw.dietLabel === uDiet || (!uVegOnly && !raw.veg) || uDiet === 'No preference');
+  return {
+    ...raw,
+    sim, simPct, segs,
+    topArch: segs[0] || {k:'Balanced Foodie', c:'#FC8019', pct:100},
+    sharedDims, sameSpice, sameDiet,
+    spiceLabel: raw.spiceLabel || SP_LABELS[raw.sp] || 'Medium',
+    dietLabel: raw.dietLabel || (raw.veg ? 'Vegetarian' : 'Non-veg OK')
+  };
+}
+
+function getRealPeers(prof){
+  const uVec = vectorFromPrefs(prof.prefs);
+  const uSp = SP_MAP[prof.prefs?.spice] ?? 2;
+  const uDiet = prof.prefs?.diet || 'No preference';
+  const uVegOnly = uDiet === 'Vegetarian' || uDiet === 'Vegan';
+  return S.profiles.filter(p => p.id !== prof.id).map(p => {
+    const vec = vectorFromPrefs(p.prefs, p);
+    const sp = SP_MAP[p.prefs?.spice] ?? 2;
+    const diet = p.prefs?.diet || 'No preference';
+    const veg = diet === 'Vegetarian' || diet === 'Vegan';
+    const orderedIds = [];
+    let ordCount = 0;
+    (p.orders || []).forEach(o => {
+      if(o.kind && o.kind !== 'FOOD') return;
+      ordCount += 1;
+      (o.items || []).forEach(it => { if(it.id && !orderedIds.includes(it.id)) orderedIds.push(it.id); });
+    });
+    const favDishes = orderedIds.slice();
+    if(favDishes.length < 4){
+      const extra = ALL_DISHES
+        .filter(d => !favDishes.includes(d.id) && (!veg || d.veg))
+        .map(d => ({id:d.id, s:(d.tags||[]).reduce((sum,t)=>sum+(vec[t]||0.1),0)/(d.tags?.length||1)}))
+        .sort((a,b) => b.s - a.s)
+        .slice(0, 5 - favDishes.length)
+        .map(x => x.id);
+      favDishes.push(...extra);
+    }
+    return t10BuildPeerRecord(uVec, uSp, uVegOnly, uDiet, {
+      id: 'saved:' + p.id,
+      profId: p.id,
+      isSaved: true,
+      name: p.name,
+      area: p.relation + ' · Saved profile',
+      emoji: p.emoji,
+      color: p.color,
+      ordersCount: ordCount,
+      bio: `Saved profile · Likes ${(p.prefs?.cuisines||['varied food']).slice(0,2).join(' & ')}`,
+      sp, veg, v: vec,
+      favs: favDishes,
+      spiceLabel: p.prefs?.spice || 'Medium',
+      dietLabel: diet,
+      allergies: p.prefs?.allergies || []
+    });
+  }).sort((a,b) => b.simPct - a.simPct);
+}
+
+function getTasteTwinsData(prof){
+  const uVec = vectorFromPrefs(prof.prefs);
+  const uSp = SP_MAP[prof.prefs?.spice] ?? 2;
+  const uDiet = prof.prefs?.diet || 'No preference';
+  const uVegOnly = uDiet === 'Vegetarian' || uDiet === 'Vegan';
+  const demoScored = DEMO_TWINS.map(tw => t10BuildPeerRecord(uVec, uSp, uVegOnly, uDiet, {
+    ...tw, isSaved: false, dietLabel: tw.veg ? 'Vegetarian' : 'Non-veg OK', spiceLabel: SP_LABELS[tw.sp] || 'Medium'
+  })).sort((a,b) => b.sim - a.sim);
+  const strong = demoScored.filter(x => x.sim >= 0.70);
+  const matchedDemo = strong.length >= 18 ? strong.slice(0, 36) : demoScored.slice(0, 28);
+  const savedPeers = getRealPeers(prof);
+  const allPeers = [...savedPeers, ...matchedDemo].sort((a,b) => b.simPct - a.simPct);
+  return {savedPeers, demoTwins: matchedDemo, allPeers};
+}
+
+function t10FindPeerById(peerId){
+  const prof = P();
+  const {savedPeers, demoTwins} = getTasteTwinsData(prof);
+  const hit = savedPeers.find(x => x.id === peerId) || demoTwins.find(x => x.id === peerId);
+  if(hit) return hit;
+  // Fallback if user switches filter or profile
+  const uVec = vectorFromPrefs(prof.prefs);
+  const uSp = SP_MAP[prof.prefs?.spice] ?? 2;
+  const uDiet = prof.prefs?.diet || 'No preference';
+  const uVegOnly = uDiet === 'Vegetarian' || uDiet === 'Vegan';
+  const raw = DEMO_TWINS.find(x => x.id === peerId);
+  return raw ? t10BuildPeerRecord(uVec, uSp, uVegOnly, uDiet, {...raw, isSaved:false, dietLabel:raw.veg?'Vegetarian':'Non-veg OK', spiceLabel:SP_LABELS[raw.sp]||'Medium'}) : null;
+}
+
+function t10SubNav(active, dishCount, twinCount){
+  return `<div class="t10-subnav" role="tablist" aria-label="Top 10 views">
+    <button type="button" role="tab" aria-selected="${active==='top10'}" class="${active==='top10'?'on':''}" data-a="go" data-v="top10">🏆 Top 10 Dishes <span class="t10-subcnt">${dishCount}</span></button>
+    <button type="button" role="tab" aria-selected="${active==='twins'}" class="${active==='twins'?'on':''}" data-a="go" data-v="twins">👥 Taste Twins <span class="t10-subcnt">${twinCount}</span></button>
+  </div>`;
+}
+
+function t10FmtOrders(n){
+  if(n >= 1000) return (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'k';
+  return String(n);
+}
+
+function t10TasteBarSegs(prof){
+  return t10ArchetypesOfVec(vectorFromPrefs(prof.prefs));
+}
+
+function t10SpiceInfo(prof, dish){
+  const spMap = {'No spice':0,'Mild':1,'Medium':2,'Spicy':3,'Extremely spicy':4};
+  const desired = spMap[prof.prefs?.spice] ?? 2;
+  const isp = dish.sp ?? ((dish.tags||[]).includes('spicy') ? 3 : 1);
+  const diff = isp - desired;
+  const label = diff === 0 ? 'Exact' : Math.abs(diff) === 1 ? (diff > 0 ? 'Slightly hotter' : 'Slightly milder') : (diff > 0 ? 'Hotter' : 'Milder');
+  return {desired, isp, diff, label};
+}
+
+function t10PrefInfo(prof, dish, c){
+  if(c.hitAllergens && c.hitAllergens.length) return {lbl:'Allergy Alert', warn:true};
+  const diet = prof.prefs?.diet || 'No preference';
+  if(diet === 'Vegetarian' || diet === 'Vegan'){
+    return dish.veg ? {lbl:`${diet} OK`, warn:false} : {lbl:'Diet Conflict', warn:true};
+  }
+  if(diet === 'Eggetarian'){
+    const isEgg = /egg/i.test(dish.n + ' ' + (dish.desc||''));
+    return (dish.veg || isEgg) ? {lbl:'Eggetarian OK', warn:false} : {lbl:'Meat item', warn:true};
+  }
+  if(diet === 'Non-vegetarian'){
+    return dish.veg ? {lbl:'Veg Friendly', warn:false} : {lbl:'Non-Veg Match', warn:false};
+  }
+  return {lbl:`Cuisine ${c.cuisine}%`, warn:false};
+}
+
+function getTasteTwins(prof){
+  return getTasteTwinsData(prof).demoTwins.map(tw => ({tw, sim: tw.sim}));
+}
+
+function getTop10Data(prof){
+  const twins = getTasteTwins(prof);
+  const twinCount = Math.max(1, twins.length);
+
+  // Real order frequency & verdict feedback across existing profiles (localStorage)
+  const realOrdersByDish = {};
+  const myOrdersByDish = {};
+  const verdictSumByDish = {};
+  const verdictCntByDish = {};
+  S.profiles.forEach(p => {
+    (p.orders || []).forEach(o => {
+      if(o.kind && o.kind !== 'FOOD') return;
+      (o.items || []).forEach(it => {
+        const q = Number(it.q) || 1;
+        realOrdersByDish[it.id] = (realOrdersByDish[it.id] || 0) + q;
+        if(p.id === prof.id) myOrdersByDish[it.id] = (myOrdersByDish[it.id] || 0) + q;
+        if(it.verdict != null){
+          verdictSumByDish[it.id] = (verdictSumByDish[it.id] || 0) + (it.verdict / 4) * 100;
+          verdictCntByDish[it.id] = (verdictCntByDish[it.id] || 0) + 1;
+        }
+      });
+    });
+  });
+
+  const maxDemoOrd = Math.max(...Object.values(DEMO_POPULARITY).map(x => x.orders), 1);
+
+  const enriched = ALL_DISHES.map(d => {
+    const c = compat(d, d.rCuisine);
+    const demo = DEMO_POPULARITY[d.id] || {orders:800, lovedBase:70};
+    const realOrders = realOrdersByDish[d.id] || 0;
+    const myOrders = myOrdersByDish[d.id] || 0;
+    const popOrders = demo.orders + realOrders;
+
+    // Count how closely the active profile's taste twins align with this dish
+    let weightedOrders = 0;
+    let weightedLoved = 0;
+    twins.forEach(({tw, sim}) => {
+      const favPos = tw.favs.indexOf(d.id);
+      const favBoost = favPos >= 0 ? Math.max(0.28, 1 - favPos * 0.06) : 0.08;
+      const tagAlign = (d.tags || []).length
+        ? (d.tags.reduce((s,t)=>s+(tw.v[t]||0.15), 0) / d.tags.length)
+        : 0.4;
+      const spAlign = Math.max(0.25, 1 - Math.abs(tw.sp - (d.sp ?? 1)) * 0.2);
+      const dietOk = (!tw.veg || d.veg) ? 1 : 0.08;
+      const ordProb = Math.min(1, (favBoost * 0.62 + tagAlign * 0.26 + spAlign * 0.12) * dietOk * (0.85 + sim * 0.2));
+      weightedOrders += ordProb;
+      const loveProb = Math.min(0.98, ordProb * (demo.lovedBase / 100) * 1.18 + (d.cr - 4) * 0.14);
+      weightedLoved += loveProb;
+    });
+
+    const realLift = Math.min(14, realOrders * 4);
+    const twinOrderPct = Math.round(Math.min(100, Math.max(12, (weightedOrders / twinCount) * 112 + realLift)));
+    const avgRealVerd = verdictCntByDish[d.id] ? verdictSumByDish[d.id] / verdictCntByDish[d.id] : null;
+    const baseLoved = Math.round(Math.min(96, Math.max(24, (weightedLoved / Math.max(0.1, weightedOrders)) * 100)));
+    const twinLovedPct = avgRealVerd != null ? Math.round(baseLoved * 0.68 + avgRealVerd * 0.32) : baseLoved;
+    const popNorm = (demo.orders / maxDemoOrd) * 100;
+
+    // Composite dynamic score for "Most Popular" (taste-twin order rate + loved % + rating + Taste Bar)
+    const popScore = twinOrderPct * 0.38 + twinLovedPct * 0.24 + (d.cr / 5 * 100) * 0.14 + c.score * 0.14 + popNorm * 0.10 + Math.min(8, realOrders * 2.5) - (c.warn ? 42 : 0);
+
+    return {
+      d, c, demo,
+      realOrders, myOrders, popOrders,
+      userOrdered: myOrders > 0,
+      twinOrderPct, twinLovedPct, popScore,
+      spiceInfo: t10SpiceInfo(prof, d),
+      prefInfo: t10PrefInfo(prof, d, c),
+    };
+  });
+
+  // Apply interactive filters
+  let filtered = enriched;
+  if(S.t10Diet === 'veg') filtered = filtered.filter(x => x.d.veg === true);
+  else if(S.t10Diet === 'nonveg') filtered = filtered.filter(x => x.d.veg === false);
+  if(S.t10HideTried) filtered = filtered.filter(x => !x.userOrdered);
+  if(S.t10Safe) filtered = filtered.filter(x => !x.c.warn);
+
+  // Apply sorting without mutating base list
+  const sorted = filtered.slice().sort((a, b) => {
+    if(S.t10Sort === 'rating'){
+      if(b.d.cr !== a.d.cr) return b.d.cr - a.d.cr;
+      if(b.twinLovedPct !== a.twinLovedPct) return b.twinLovedPct - a.twinLovedPct;
+      return b.popOrders - a.popOrders;
+    }
+    if(S.t10Sort === 'taste'){
+      if(b.c.score !== a.c.score) return b.c.score - a.c.score;
+      if(b.c.taste !== a.c.taste) return b.c.taste - a.c.taste;
+      if(b.c.spice !== a.c.spice) return b.c.spice - a.c.spice;
+      return b.d.cr - a.d.cr;
+    }
+    // Default: 'popular' (Taste Twin popularity + order frequency + ratings)
+    if(b.popScore !== a.popScore) return b.popScore - a.popScore;
+    if(b.twinOrderPct !== a.twinOrderPct) return b.twinOrderPct - a.twinOrderPct;
+    return b.d.cr - a.d.cr;
+  });
+
+  return {
+    twinCount,
+    totalMatches: sorted.length,
+    items: sorted.slice(0, 10),
+    allergies: prof.prefs?.allergies || [],
+  };
+}
+
+function vTop10Skeleton(){
+  return `<div class="t10-list" aria-busy="true" aria-label="Loading Top 10 rankings">
+    ${Array.from({length:6}).map((_,i)=>`<div class="t10-skel-row">
+      <div class="t10-shimmer" style="width:42px;height:42px;border-radius:14px;flex-shrink:0"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+        <div class="t10-shimmer" style="height:17px;width:${52+(i%3)*12}%"></div>
+        <div class="t10-shimmer" style="height:13px;width:${38+(i%2)*14}%"></div>
+        <div class="t10-shimmer" style="height:12px;width:${64-(i%3)*8}%"></div>
+        <div class="t10-shimmer" style="height:20px;width:44%;border-radius:99px"></div>
+      </div>
+      <div class="t10-shimmer" style="width:92px;height:86px;border-radius:16px;flex-shrink:0"></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function vTop10(){
+  const prof = P();
+  const data = getTop10Data(prof);
+  const peers = getTasteTwinsData(prof);
+  const previewPeers = peers.allPeers.slice(0, 7);
+  const segs = t10TasteBarSegs(prof);
+  const tScore = tasteScoreOf(prof);
+  const strongCnt = data.items.filter(x => x.c.score >= 78 && !x.c.warn).length;
+  const spiceOkCnt = data.items.filter(x => x.c.spice >= 80).length;
+  const safeCnt = data.items.filter(x => !x.c.warn).length;
+  const hasActiveFilter = S.t10Diet !== 'all' || S.t10HideTried || S.t10Safe || S.t10Sort !== 'popular';
+
+  const sortSubtitle = S.t10Sort === 'rating'
+    ? 'Sorted by crowd star ratings, backed by demo taste-twin love scores.'
+    : S.t10Sort === 'taste'
+      ? `Sorted by highest Taste Bar compatibility for ${esc(prof.name)}.`
+      : `Dishes most ordered and loved by the ${data.twinCount} demo taste twins closest to ${esc(prof.name)}'s palate.`;
+
+  return `
+  <section class="t10-hero">
+    <div class="t10-hero-top">
+      <div>
+        <div class="t10-hero-badges">
+          <span class="pill" style="--c:#fff;background:rgba(255,255,255,.16)">🏆 Swiggy Top 10 · ${esc(prof.name)}</span>
+          <span class="t10-demo-tag">📊 Demo Ranking Data</span>
+        </div>
+        <h1>Top 10 from taste twins</h1>
+        <p>${sortSubtitle} Blended with real cart orders, ratings &amp; Taste Bar scores saved in your browser.</p>
+      </div>
+      <label class="t10-hide-toggle" title="Hide dishes you have already ordered">
+        <input type="checkbox" data-c="t10HideTried" ${S.t10HideTried ? 'checked' : ''} />
+        <span>Hide dishes I've had</span>
+      </label>
+    </div>
+  </section>
+
+  ${t10SubNav('top10', data.items.length, peers.allPeers.length)}
+
+  <section class="t10-taste-panel">
+    <div class="row sp flx-w" style="gap:10px">
+      <div class="row" style="gap:10px">
+        <span class="av" style="width:36px;height:36px;font-size:18px;background:${prof.color}">${prof.emoji}</span>
+        <div>
+          <div class="xs xbold" style="color:var(--or);text-transform:uppercase;letter-spacing:.05em">Taste Bar Integration · ${esc(prof.name)}</div>
+          <div class="bold" style="font-size:14.5px">Spice: ${esc(prof.prefs.spice)} · Diet: ${esc(prof.prefs.diet)} · Taste Score: <span style="color:var(--g)">${tScore}/100</span></div>
+        </div>
+      </div>
+      <div class="row" style="gap:8px">
+        <button class="btn ghost sm" data-a="go" data-v="taste">Full Flavour Bars</button>
+        <button class="btn sm" data-a="editQuiz">Edit 10-Q</button>
+      </div>
+    </div>
+    <div class="tb-track" role="img" aria-label="Taste Bar breakdown">
+      ${segs.map(s=>`<div class="tb-seg" style="width:${s.pct}%;background:${s.c}" title="${s.k} ${s.pct}%">${s.pct>=12?`${s.pct}%`:''}</div>`).join('')}
+    </div>
+    <div class="tb-legend">
+      ${segs.map(s=>`<span><i class="tb-dot" style="background:${s.c}"></i>${s.k} <span class="mut">${s.pct}%</span></span>`).join('')}
+    </div>
+    <div class="t10-kpis">
+      <span class="t10-kpi">✨ ${strongCnt}/${data.items.length} strong matches</span>
+      <span class="t10-kpi">🌶️ ${spiceOkCnt}/${data.items.length} spice compatible</span>
+      <span class="t10-kpi">🛡️ ${safeCnt}/${data.items.length} preference &amp; allergy safe</span>
+      ${data.allergies.length ? `<span class="t10-kpi" style="color:#E11D48">⚠️ Guarding: ${esc(data.allergies.join(', '))}</span>` : ''}
+    </div>
+  </section>
+
+  <section class="t10-peers-card" aria-label="People with similar taste">
+    <div class="row sp flx-w" style="gap:8px;margin-bottom:11px">
+      <div>
+        <h2 style="font-size:18px">👥 People with the same taste</h2>
+        <div class="mut xs">${peers.savedPeers.length} saved profile${peers.savedPeers.length===1?'':'s'} · ${peers.demoTwins.length} demo taste twins matched to ${esc(prof.name)} — tap anyone to compare &amp; see their picks</div>
+      </div>
+      <button class="btn ghost sm" data-a="go" data-v="twins">View all ${peers.allPeers.length} →</button>
+    </div>
+    <div class="scroll-x hide-sb" style="padding-bottom:4px">
+      ${previewPeers.map(tw => `
+        <button type="button" class="tw-mini-card ${tw.isSaved?'saved':''}" data-a="openTwin" data-v="${tw.id}" aria-label="Compare taste with ${esc(tw.name)}">
+          <div class="row sp" style="width:100%">
+            <span class="av" style="width:36px;height:36px;font-size:18px;background:${tw.color}">${tw.emoji}</span>
+            <span class="tw-mini-match">${tw.simPct}% match</span>
+          </div>
+          <div>
+            <div class="bold" style="font-size:14px;line-height:1.2;color:var(--ink)">${esc(tw.name)}</div>
+            <div class="mut xs" style="margin-top:2px">${esc(tw.topArch.k)}</div>
+          </div>
+          <div class="row flx-w" style="gap:5px">
+            <span class="tw-kind-pill ${tw.isSaved?'saved':'demo'}">${tw.isSaved?'Saved':'Demo Twin'}</span>
+            <span class="xs mut">${esc(tw.spiceLabel)}</span>
+          </div>
+        </button>
+      `).join('')}
+    </div>
+  </section>
+
+  <section class="t10-controls" aria-label="Top 10 filters and sorting">
+    <div class="t10-filter-group">
+      <span class="t10-group-lbl">Rank by</span>
+      <button class="chip ${S.t10Sort==='popular'?'on':''}" data-a="t10Sort" data-v="popular">🔥 Most popular</button>
+      <button class="chip ${S.t10Sort==='taste'?'on':''}" data-a="t10Sort" data-v="taste">✨ Best Taste Bar match</button>
+      <button class="chip ${S.t10Sort==='rating'?'on':''}" data-a="t10Sort" data-v="rating">★ Highest rated</button>
+    </div>
+    <div class="t10-filter-group">
+      <span class="t10-group-lbl">Filter</span>
+      <button class="chip ${S.t10Diet==='veg'?'g-on':''}" data-a="t10Diet" data-v="veg">${vm(true)} Vegetarian</button>
+      <button class="chip ${S.t10Diet==='nonveg'?'nv-on':''}" data-a="t10Diet" data-v="nonveg">${vm(false)} Non-vegetarian</button>
+      <button class="chip ${S.t10Safe?'g-on':''}" data-a="toggle" data-v="t10Safe">Allergy Safe</button>
+      ${hasActiveFilter ? `<button class="chip" data-a="t10Reset">↺ Reset</button>` : ''}
+    </div>
+  </section>
+
+  ${S.t10Loading ? vTop10Skeleton() : data.items.length === 0 ? `
+    <div class="card t10-empty">
+      <div style="font-size:38px;margin-bottom:8px">🍽️</div>
+      <h2 style="margin-bottom:6px">No ranked dishes match these filters</h2>
+      <p class="mut" style="max-width:44ch;margin:0 auto 16px">Try turning off "Hide dishes I've had", switching the dietary filter, or resetting your Top 10 filters.</p>
+      <button class="btn sm" data-a="t10Reset">Reset Filters</button>
+    </div>
+  ` : `
+    <section class="t10-list" aria-label="Top 10 ranked dishes">
+      ${data.items.map((item, idx) => {
+        const rank = idx + 1;
+        const {d, c, twinOrderPct, twinLovedPct, popOrders, myOrders, userOrdered, spiceInfo, prefInfo} = item;
+        const cartQty = prof.cart.filter(x => x.id === d.id).reduce((s, x) => s + x.q, 0);
+        const rankCls = rank <= 3 ? `rank-${rank}` : '';
+        const rankBadge = rank === 1
+          ? `<div class="t10-medal m1"><span class="t10-crown" aria-hidden="true">👑</span><span>1</span></div><span class="t10-rank-lbl">Gold</span>`
+          : rank === 2
+            ? `<div class="t10-medal m2"><span class="t10-crown" aria-hidden="true">★</span><span>2</span></div><span class="t10-rank-lbl">Silver</span>`
+            : rank === 3
+              ? `<div class="t10-medal m3"><span class="t10-crown" aria-hidden="true">◆</span><span>3</span></div><span class="t10-rank-lbl">Bronze</span>`
+              : `<div class="t10-num">${rank}</div>`;
+        return `
+        <article class="t10-row ${rankCls}" style="--i:${idx}">
+          <div class="t10-rank" aria-label="Rank ${rank}">${rankBadge}</div>
+          <button type="button" class="t10-trigger" data-a="openDish" data-v="${d.id}" aria-label="View details for ${esc(d.n)}">
+            <div class="t10-title-line">
+              ${vm(d.veg)}
+              <span class="t10-name">${esc(d.n)}</span>
+              <span class="rating-badge">${d.cr} ★</span>
+              ${userOrdered ? `<span class="t10-tried-pill">Ordered ${myOrders}×</span>` : ''}
+            </div>
+            <div class="t10-meta">${esc(d.rName)} · <b>${inr(d.p)}</b> · ${esc(d.rCuisine)} · ${d.rTime} mins</div>
+            <div class="t10-pop">
+              <span><b>${twinOrderPct}%</b> of taste twins ordered</span>
+              <span>·</span>
+              <span><b>${twinLovedPct}%</b> loved it</span>
+              <span>·</span>
+              <span>${t10FmtOrders(popOrders)} orders <span class="xs">(demo)</span></span>
+            </div>
+            <div class="t10-compat-row">
+              ${pill(c.lv, c.score)}
+              ${c.lv >= 0 ? `<span class="t10-sub-badge taste">Taste ${c.taste}%</span><span class="t10-sub-badge spice">🌶️ Spice ${c.spice}% · ${spiceInfo.label}</span>` : ''}
+              <span class="t10-sub-badge ${prefInfo.warn ? 'warn' : 'pref'}">${esc(prefInfo.lbl)}</span>
+            </div>
+            ${c.warn ? `<div class="t10-warn-txt">${esc(c.warn)}</div>` : ''}
+          </button>
+          <div class="t10-side">
+            <button type="button" class="t10-thumb-btn" data-a="openDish" data-v="${d.id}" aria-label="Open ${esc(d.n)} details">
+              ${picBox(d.img, d.n, d.e, 't10-thumb')}
+            </button>
+            ${cartQty > 0
+              ? `<div class="stepper" aria-label="Quantity for ${esc(d.n)}"><button type="button" data-a="t10Qty" data-v="${d.id},-1">−</button><span>${cartQty}</span><button type="button" data-a="t10Qty" data-v="${d.id},1">+</button></div>`
+              : `<button type="button" class="btn g sm t10-add" data-a="quickAddFood" data-v="${d.id}">+ ADD</button>`}
+          </div>
+        </article>`;
+      }).join('')}
+    </section>
+    <div class="t10-note">
+      <span>Showing <b>${data.items.length}</b> of <b>${data.totalMatches}</b> matching dishes${data.items.length < 10 ? ' (all currently available for this filter)' : ''}. Click any dish to view description, portion &amp; customization options.</span>
+      <span class="xs bold">Base order counts &amp; twin stats use clearly labeled demo data + live local orders.</span>
+    </div>
+  `}`;
+}
+
+function vTwins(){
+  const prof = P();
+  const t10 = getTop10Data(prof);
+  const peers = getTasteTwinsData(prof);
+  let list = peers.allPeers.slice();
+  if(S.twFilter === 'saved') list = list.filter(x => x.isSaved);
+  else if(S.twFilter === 'diet') list = list.filter(x => x.sameDiet);
+  else if(S.twFilter === 'spice') list = list.filter(x => x.sameSpice);
+
+  if(S.twSort === 'orders') list.sort((a,b) => (b.ordersCount||0) - (a.ordersCount||0));
+  else list.sort((a,b) => b.simPct - a.simPct);
+
+  const hasFilter = S.twFilter !== 'all' || S.twSort !== 'match';
+  const mySegs = t10TasteBarSegs(prof);
+
+  return `
+  <section class="t10-hero">
+    <div class="t10-hero-top">
+      <div>
+        <div class="t10-hero-badges">
+          <span class="pill" style="--c:#fff;background:rgba(255,255,255,.16)">👥 Taste Twins · ${esc(prof.name)}</span>
+          <span class="t10-demo-tag">Saved Profiles + Demo Twins</span>
+        </div>
+        <h1>People with the same taste</h1>
+        <p>Matched using your existing 10-dimension Taste Bar vector, spice tolerance &amp; dietary preference. Compare flavour bars side-by-side and order dishes they love.</p>
+      </div>
+      <button class="btn sm dark" data-a="addPerson" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)">+ Add Member</button>
+    </div>
+  </section>
+
+  ${t10SubNav('twins', t10.items.length, peers.allPeers.length)}
+
+  <section class="t10-taste-panel">
+    <div class="row sp flx-w" style="gap:10px">
+      <div class="row" style="gap:10px">
+        <span class="av" style="width:36px;height:36px;font-size:18px;background:${prof.color}">${prof.emoji}</span>
+        <div>
+          <div class="xs xbold" style="color:var(--or);text-transform:uppercase;letter-spacing:.05em">Matching Against · ${esc(prof.name)}</div>
+          <div class="bold" style="font-size:14px">${esc(prof.prefs.spice)} · ${esc(prof.prefs.diet)} · ${(mySegs[0]?.k)||'Balanced'}</div>
+        </div>
+      </div>
+      <div class="t10-kpis" style="margin-top:0">
+        <span class="t10-kpi">🏠 ${peers.savedPeers.length} saved profile${peers.savedPeers.length===1?'':'s'}</span>
+        <span class="t10-kpi">✨ ${peers.demoTwins.length} demo taste twins</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="t10-controls" aria-label="Taste Twins filters and sorting">
+    <div class="t10-filter-group">
+      <span class="t10-group-lbl">Show</span>
+      <button class="chip ${S.twFilter==='all'?'on':''}" data-a="twFilter" data-v="all">All (${peers.allPeers.length})</button>
+      <button class="chip ${S.twFilter==='saved'?'g-on':''}" data-a="twFilter" data-v="saved">Saved Profiles (${peers.savedPeers.length})</button>
+      <button class="chip ${S.twFilter==='spice'?'on':''}" data-a="twFilter" data-v="spice">🌶️ Similar Spice</button>
+      <button class="chip ${S.twFilter==='diet'?'g-on':''}" data-a="twFilter" data-v="diet">Same Diet</button>
+    </div>
+    <div class="t10-filter-group">
+      <span class="t10-group-lbl">Sort</span>
+      <button class="chip ${S.twSort==='match'?'on':''}" data-a="twSort" data-v="match">Highest Match</button>
+      <button class="chip ${S.twSort==='orders'?'on':''}" data-a="twSort" data-v="orders">Most Orders</button>
+      ${hasFilter ? `<button class="chip" data-a="twReset">↺ Reset</button>` : ''}
+    </div>
+  </section>
+
+  ${list.length === 0 ? `
+    <div class="card t10-empty">
+      <div style="font-size:38px;margin-bottom:8px">👥</div>
+      <h2 style="margin-bottom:6px">No people match this filter</h2>
+      <p class="mut" style="max-width:44ch;margin:0 auto 16px">Try switching back to All or adding another family/friend profile.</p>
+      <button class="btn sm" data-a="twReset">Reset Filters</button>
+    </div>
+  ` : `
+    <section class="tw-grid" aria-label="Matched Taste Twins list">
+      ${list.map((tw, idx) => {
+        const favNames = (tw.favs||[]).slice(0,3).map(id => ALL_DISHES.find(d => d.id === id)).filter(Boolean);
+        return `
+        <article class="tw-card ${tw.isSaved?'saved':''}" style="--i:${Math.min(idx,10)}">
+          <div class="row sp" style="gap:10px;align-items:flex-start">
+            <div class="row" style="gap:11px;min-width:0">
+              <span class="av" style="width:46px;height:46px;font-size:22px;background:${tw.color}">${tw.emoji}</span>
+              <div style="min-width:0">
+                <div class="row flx-w" style="gap:6px">
+                  <b style="font-size:16px">${esc(tw.name)}</b>
+                  <span class="tw-kind-pill ${tw.isSaved?'saved':'demo'}">${tw.isSaved?'Saved Profile':'Demo Twin'}</span>
+                </div>
+                <div class="mut xs" style="margin-top:2px">${esc(tw.area)} · ${tw.ordersCount} orders</div>
+              </div>
+            </div>
+            <div class="tw-match-ring ${tw.isSaved?'saved':''}">
+              <b>${tw.simPct}%</b>
+              <span>match</span>
+            </div>
+          </div>
+
+          <div class="mut xs">${esc(tw.bio)}</div>
+
+          <div class="tb-track" style="height:10px;margin:0" role="img" aria-label="${esc(tw.name)}'s Taste Bar">
+            ${tw.segs.map(s=>`<div class="tb-seg" style="width:${s.pct}%;background:${s.c}" title="${s.k} ${s.pct}%"></div>`).join('')}
+          </div>
+
+          <div class="row flx-w" style="gap:6px">
+            <span class="pill" style="--c:${tw.topArch.c}">${esc(tw.topArch.k)}</span>
+            <span class="t10-sub-badge spice">🌶️ ${esc(tw.spiceLabel)}</span>
+            <span class="t10-sub-badge ${tw.sameDiet?'pref':''}">${esc(tw.dietLabel)}</span>
+          </div>
+
+          <div>
+            <div class="xs bold mut" style="margin-bottom:5px">SHARED NOTES: ${tw.sharedDims.map(k => `<span style="color:var(--ink);text-transform:capitalize">${k}</span>`).join(' · ')}</div>
+            <div class="tw-fav-list">
+              ${favNames.map(d => `<span class="tw-fav-chip">${vm(d.veg)} ${esc(d.n)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="row" style="gap:8px;margin-top:auto;padding-top:4px">
+            <button type="button" class="btn ${tw.isSaved?'g':''} sm" style="flex:1" data-a="openTwin" data-v="${tw.id}">Compare Taste &amp; Picks</button>
+            ${tw.isSaved ? `<button type="button" class="btn ghost sm" data-a="switchProf" data-v="${tw.profId}">Switch</button>` : ''}
+          </div>
+        </article>`;
+      }).join('')}
+    </section>
+    <div class="t10-note">
+      <span>Showing <b>${list.length}</b> matching people (${peers.savedPeers.length} saved local profile${peers.savedPeers.length===1?'':'s'} + ${peers.demoTwins.length} demo taste twins).</span>
+      <span class="xs bold">Demo twin profiles are frontend-only sample data for demonstration.</span>
+    </div>
+  `}`;
 }
 
 function vInstamart(){
@@ -1581,14 +2471,26 @@ function renderModal(){
   if(S.modal==='dish' && S.dishDraft){
     const d = ALL_DISHES.find(x=>x.id===S.dishDraft.id);
     const dd = S.dishDraft;
+    const c = compat(d, d.rCuisine);
     const addons=[['Extra dip',20],['Soft drink',40],['Dessert cup',50]];
     const unit = Math.round(d.p*(dd.size==='Large'?1.3:1)) + dd.adds.reduce((s,n)=>s+addons.find(x=>x[0]===n)[1],0);
     root.innerHTML = `<div class="ov" data-a="closeBg">
       <div class="modal">
         ${picBox(d.img,d.n,d.e,'','height:175px;width:100%')}
         <div class="modal-bd">
-          <div class="row sp"><div>${vm(d.veg)} <b style="font-size:20px;margin-left:4px">${d.n}</b></div><button class="icon-btn" data-a="closeModal">✕</button></div>
-          <p class="mut xs">${d.desc}</p>
+          <div class="row sp" style="align-items:flex-start">
+            <div>
+              <div class="row" style="gap:6px;flex-wrap:wrap">${vm(d.veg)} <b style="font-size:20px">${esc(d.n)}</b> <span class="rating-badge">${d.cr} ★</span></div>
+              <div class="mut xs" style="margin-top:3px">${esc(d.rName)} · ${esc(d.rCuisine)} · <b style="color:var(--ink)">${inr(d.p)}</b> base</div>
+            </div>
+            <button class="icon-btn" data-a="closeModal">✕</button>
+          </div>
+          <p class="mut xs" style="margin:10px 0 8px">${esc(d.desc)}</p>
+          <div class="row flx-w" style="gap:6px;margin-bottom:12px">
+            ${pill(c.lv,c.score)}
+            ${c.lv>=0?`<span class="t10-sub-badge taste">Taste ${c.taste}%</span><span class="t10-sub-badge spice">Spice ${c.spice}%</span><span class="t10-sub-badge pref">Cuisine ${c.cuisine}%</span>`:''}
+          </div>
+          ${c.warn?`<div class="t10-warn-txt" style="margin-bottom:10px">${esc(c.warn)}</div>`:''}
           <b class="xs">PORTION</b>
           <div class="row" style="margin:6px 0 12px">${['Regular','Large'].map(sz=>`<button class="chip ${dd.size===sz?'on':''}" data-a="ddSize" data-v="${sz}">${sz}${sz==='Large'?' (+30%)':''}</button>`).join('')}</div>
           <b class="xs">SPICE LEVEL</b>
@@ -1694,6 +2596,89 @@ function renderModal(){
     return;
   }
 
+  if(S.modal==='twin' && S.twId){
+    const prof = P();
+    const tw = t10FindPeerById(S.twId);
+    if(!tw){ root.innerHTML=''; document.body.classList.remove('lock'); return; }
+    const uVec = vectorFromPrefs(prof.prefs);
+    const compareDims = TASTE_DIMS
+      .map(k => ({k, u: Math.round((uVec[k]||0)*100), t: Math.round((tw.v[k]||0)*100)}))
+      .sort((a,b) => Math.max(b.u, b.t) - Math.max(a.u, a.t))
+      .slice(0, 6);
+    const favDishes = (tw.favs||[]).slice(0, 5).map(id => ALL_DISHES.find(d => d.id === id)).filter(Boolean);
+    root.innerHTML = `<div class="ov" data-a="closeBg"><div class="modal">
+      <div class="modal-hd">
+        <div class="row" style="gap:11px">
+          <span class="av" style="width:42px;height:42px;font-size:20px;background:${tw.color}">${tw.emoji}</span>
+          <div>
+            <div class="row flx-w" style="gap:6px"><h2 style="font-size:20px">${esc(tw.name)}</h2><span class="tw-kind-pill ${tw.isSaved?'saved':'demo'}">${tw.isSaved?'Saved Profile':'Demo Twin'}</span></div>
+            <div class="mut xs">${esc(tw.area)} · ${tw.ordersCount} orders</div>
+          </div>
+        </div>
+        <button class="icon-btn" data-a="closeModal">✕</button>
+      </div>
+      <div class="modal-bd">
+        <div class="row sp flx-w" style="gap:12px;padding:14px;border-radius:16px;background:var(--soft);margin-bottom:16px">
+          <div>
+            <div class="xs xbold" style="color:var(--or);text-transform:uppercase;letter-spacing:.05em">Taste Similarity</div>
+            <div class="bold" style="font-size:15px;margin-top:2px">${esc(tw.bio)}</div>
+            <div class="row flx-w" style="gap:6px;margin-top:8px">
+              <span class="pill" style="--c:${tw.topArch.c}">${esc(tw.topArch.k)}</span>
+              <span class="t10-sub-badge spice">🌶️ ${esc(tw.spiceLabel)} ${tw.sameSpice?'· Match':''}</span>
+              <span class="t10-sub-badge ${tw.sameDiet?'pref':''}">${esc(tw.dietLabel)} ${tw.sameDiet?'· Match':''}</span>
+            </div>
+          </div>
+          <div class="tw-match-ring ${tw.isSaved?'saved':''}" style="width:62px;height:62px"><b>${tw.simPct}%</b><span>match</span></div>
+        </div>
+
+        <div class="row sp" style="margin-bottom:6px">
+          <b class="xs" style="text-transform:uppercase;letter-spacing:.04em">Flavour Comparison</b>
+          <div class="row xs bold" style="gap:10px">
+            <span><i class="tb-dot" style="background:var(--or)"></i>${esc(prof.name)}</span>
+            <span><i class="tb-dot" style="background:var(--purp)"></i>${esc(tw.name)}</span>
+          </div>
+        </div>
+        <div style="margin-bottom:18px">
+          ${compareDims.map(dm => `
+            <div class="tw-cmp-row">
+              <span class="xs bold" style="text-transform:capitalize">${dm.k}</span>
+              <div class="tw-dual-bar">
+                <div class="bar"><i style="width:${dm.u}%"></i></div>
+                <div class="bar twin"><i style="width:${dm.t}%"></i></div>
+              </div>
+              <span class="xs mut" style="text-align:right">${dm.u}/${dm.t}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <b class="xs" style="text-transform:uppercase;letter-spacing:.04em">${esc(tw.name)}'s Favourite Dishes (Matched to You)</b>
+        <div style="margin-top:6px">
+          ${favDishes.map(d => {
+            const c = compat(d, d.rCuisine);
+            return `<div class="tw-dish-item">
+              <button type="button" class="tw-dish-trigger" data-a="openDish" data-v="${d.id}">
+                ${picBox(d.img, d.n, d.e, 'tw-dish-thumb')}
+                <div style="min-width:0">
+                  <div class="row" style="gap:5px;flex-wrap:wrap">${vm(d.veg)}<span class="tw-dish-nm">${esc(d.n)}</span></div>
+                  <div class="mut xs">${esc(d.rName)} · <b>${inr(d.p)}</b> · ${d.cr} ★</div>
+                  <div style="margin-top:4px">${pill(c.lv, c.score)}</div>
+                </div>
+              </button>
+              <button type="button" class="btn g sm" data-a="quickAddFood" data-v="${d.id}">+ ADD</button>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button class="btn ghost sm" data-a="closeModal">Close</button>
+        ${tw.isSaved
+          ? `<button class="btn g" style="flex:1" data-a="switchProfClose" data-v="${tw.profId}">Switch to ${esc(tw.name)}'s Profile</button>`
+          : `<button class="btn" style="flex:1" data-a="goClose" data-v="top10">View Top 10 Dishes →</button>`}
+      </div>
+    </div></div>`;
+    return;
+  }
+
   if(S.modal==='billCalc' && S.payBkId){
     const bk = P().bookings.find(b=>b.id===S.payBkId);
     const orig = Math.max(0, Number(S.payAmt)||0);
@@ -1740,10 +2725,10 @@ function render(){
   const cnt = cartCnt();
 
   // Header nav
-  const navs = [['home','Home','🏠'],['food','Food','🍽️'],['instamart','Instamart','⚡'],['dineout','Dineout','🥂'],['orders','Orders','📦'],['members','+ Add Member','➕'],['taste','Taste Bar','✨']];
-  const isAct = k => S.view===k || (k==='food'&&S.view==='rest') || (k==='dineout'&&S.view==='dorest');
+  const navs = [['home','Home','🏠'],['food','Food','🍽️'],['instamart','Instamart','⚡'],['dineout','Dineout','🥂'],['top10','Top 10','🏆'],['taste','My Taste','✨'],['orders','Orders','📦'],['members','+ Add Member','➕']];
+  const isAct = k => S.view===k || (k==='food'&&S.view==='rest') || (k==='dineout'&&S.view==='dorest') || (k==='top10'&&S.view==='twins');
   document.getElementById('desk-nav').innerHTML = navs.map(([k,l])=>`<button class="${isAct(k)?'on':''}" data-a="go" data-v="${k}">${l}</button>`).join('');
-  document.getElementById('mob-nav').innerHTML = `<div class="grid5">${[['home','Home','🏠'],['food','Food','🍽️'],['instamart','Mart','⚡'],['members','Member','➕'],['taste','Taste','✨']].map(([k,l,ic])=>`<button class="${isAct(k)?'on':''}" data-a="go" data-v="${k}"><span class="ic">${ic}</span><span>${l}</span></button>`).join('')}</div>`;
+  document.getElementById('mob-nav').innerHTML = `<div class="grid6">${[['home','Home','🏠'],['food','Food','🍽️'],['instamart','Mart','⚡'],['top10','Top 10','🏆'],['members','Member','➕'],['taste','Taste','✨']].map(([k,l,ic])=>`<button class="${isAct(k)?'on':''}" data-a="go" data-v="${k}"><span class="ic">${ic}</span><span>${l}</span></button>`).join('')}</div>`;
 
   document.getElementById('prof-trigger').innerHTML = `<span class="av" style="background:${prof.color}">${prof.emoji}</span><span>${esc(prof.name)}</span><span class="xs">▾</span>`;
   document.getElementById('prof-menu').innerHTML = S.profMenu ? `<div class="dd-menu">
@@ -1760,7 +2745,7 @@ function render(){
 
   // Main view
   const app = document.getElementById('app');
-  const map = {home:vHome,food:vFood,rest:vRest,instamart:vInstamart,dineout:vDineout,dorest:vDineoutVenue,cart:vCart,track:vTrack,orders:vOrders,members:vAddMember,taste:vTaste};
+  const map = {home:vHome,food:vFood,rest:vRest,top10:vTop10,twins:vTwins,instamart:vInstamart,dineout:vDineout,dorest:vDineoutVenue,cart:vCart,track:vTrack,orders:vOrders,members:vAddMember,taste:vTaste};
   app.innerHTML = `<div class="view-in">${(map[S.view]||vHome)()}</div>`;
 
   // Floating Cart Bar
@@ -1774,8 +2759,44 @@ function render(){
 /* =====================================================================
    ACTIONS
 ===================================================================== */
+let t10Timer = null;
+function triggerT10Load(){
+  clearTimeout(t10Timer);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ S.t10Loading = false; return; }
+  S.t10Loading = true;
+  t10Timer = setTimeout(()=>{ S.t10Loading = false; if(S.view==='top10') render(); }, 220);
+}
+
 const A = {
-  go: v => { S.view=v; S.profMenu=false; window.scrollTo({top:0,behavior:'smooth'}); },
+  go: v => {
+    const enteringT10 = v === 'top10' && S.view !== 'top10';
+    S.view=v; S.profMenu=false;
+    if(enteringT10) triggerT10Load();
+    window.scrollTo({top:0,behavior:'smooth'});
+  },
+  t10Sort: v => { S.t10Sort = v; },
+  t10Diet: v => { S.t10Diet = (S.t10Diet === v ? 'all' : v); },
+  t10Reset: () => { S.t10Sort='popular'; S.t10Diet='all'; S.t10HideTried=false; S.t10Safe=false; },
+  openTwin: v => { S.twId = v; S.modal = 'twin'; },
+  twFilter: v => { S.twFilter = v; },
+  twSort: v => { S.twSort = v; },
+  twReset: () => { S.twFilter = 'all'; S.twSort = 'match'; },
+  goClose: v => { S.modal=null; S.twId=null; S.dishDraft=null; A.go(v); },
+  switchProfClose: v => { S.modal=null; S.twId=null; A.switchProf(v); },
+  t10Qty: v => {
+    const [id, delta] = v.split(',');
+    const dNum = Number(delta);
+    if(dNum > 0){ A.quickAddFood(id); return; }
+    const prof = P();
+    let idx = prof.cart.findIndex(x => x.id === id && !x.note);
+    if(idx < 0){ for(let i = prof.cart.length - 1; i >= 0; i--){ if(prof.cart[i].id === id){ idx = i; break; } } }
+    if(idx >= 0){
+      prof.cart[idx].q += dNum;
+      if(prof.cart[idx].q < 1) prof.cart.splice(idx, 1);
+      S.cartTab = 'FOOD';
+    }
+  },
   goCuisine: v => { S.fc=v; S.view='food'; window.scrollTo({top:0}); },
   rest: v => { S.rid=v; S.view='rest'; window.scrollTo({top:0}); },
   dorest: v => { S.doid=v; S.view='dorest'; window.scrollTo({top:0}); },
@@ -1790,8 +2811,8 @@ const A = {
   fc: v => { S.fc=v; }, ic: v => { S.ic=v; }, dv: v => { S.dv=v; },
   toggle: v => { S[v] = !S[v]; },
   ctab: v => { S.cartTab=v; },
-  closeModal: () => { S.modal=null; S.dishDraft=null; },
-  closeBg: (_,__,e) => { if(e.target.classList.contains('ov')) { S.modal=null; S.dishDraft=null; } },
+  closeModal: () => { S.modal=null; S.dishDraft=null; S.twId=null; },
+  closeBg: (_,__,e) => { if(e.target.classList.contains('ov')) { S.modal=null; S.dishDraft=null; S.twId=null; } },
 
   quickAddFood: v => {
     const d = ALL_DISHES.find(x=>x.id===v);
@@ -1954,6 +2975,7 @@ document.addEventListener('input', e => {
   if(id==='fq'||id==='iq'||id==='dq'){ S[id]=e.target.value; render(); const el=document.getElementById(id); if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);} }
   else if(id==='bill-amt'){ S.payAmt=e.target.value; render(); const el=document.getElementById('bill-amt'); if(el)el.focus(); }
   else if(id==='am-name'){ S.newMember={...(S.newMember||{}),name:e.target.value}; }
+  else if(id==='dd-note' && S.dishDraft){ S.dishDraft.note=e.target.value; }
   else if(id==='q-allergy' && S.quiz){ S.quiz.allergies=e.target.value.split(',').map(x=>x.trim()).filter(Boolean); }
   else if(e.target.dataset.i==='addr'){ S.addr=e.target.value; persist(); }
 });
